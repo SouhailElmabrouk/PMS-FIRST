@@ -1,6 +1,7 @@
 import React from 'react';
 import { UserRole } from '../types';
 import {
+  LayoutDashboard,
   CalendarDays,
   Home,
   BookOpenCheck,
@@ -13,7 +14,10 @@ import {
   BarChart3,
   Settings,
   ChevronRight,
-  ClipboardList
+  ClipboardList,
+  MessageSquare,
+  DollarSign,
+  UserCheck
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -21,7 +25,7 @@ interface SidebarProps {
   setActiveTab: (tab: string) => void;
   userRole: UserRole;
   unreadTasksCount?: number;
-  activeConflictsCount?: number;
+  unreadMessagesCount?: number;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -29,10 +33,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
   setActiveTab,
   userRole,
   unreadTasksCount = 2,
-  activeConflictsCount = 0,
+  unreadMessagesCount = 1,
 }) => {
-  // Navigation menu items definition
+  // Complete Navigation menu definition
   const menuItems = [
+    {
+      id: 'dashboard',
+      label: 'Tableau de Bord & KPIs',
+      description: 'Vue d’ensemble et opérations du jour',
+      icon: LayoutDashboard,
+      roles: ['agency_admin', 'property_owner', 'co_host', 'platform_admin'],
+      badge: null
+    },
     {
       id: 'calendar',
       label: 'Calendrier Multi-Logements',
@@ -56,6 +68,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: BookOpenCheck,
       roles: ['agency_admin', 'property_owner', 'co_host', 'platform_admin'],
       badge: null
+    },
+    {
+      id: 'messages',
+      label: 'Messagerie Voyageurs',
+      description: 'Airbnb, Booking, Vrbo unifiés',
+      icon: MessageSquare,
+      roles: ['agency_admin', 'co_host', 'property_owner', 'platform_admin'],
+      badge: unreadMessagesCount > 0 ? `${unreadMessagesCount} non lu` : null
+    },
+    {
+      id: 'pricing_rules',
+      label: 'Tarifs & Moteur ARI',
+      description: 'Règles dynamiques & majorations',
+      icon: DollarSign,
+      roles: ['agency_admin', 'co_host', 'platform_admin'],
+      badge: 'ARI 500j'
     },
     {
       id: 'channel_manager',
@@ -82,6 +110,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
       badge: null
     },
     {
+      id: 'team',
+      label: 'Équipe & Accès RBAC',
+      description: 'Gestion des rôles & permissions',
+      icon: UserCheck,
+      roles: ['agency_admin', 'platform_admin'],
+      badge: null
+    },
+    {
       id: 'ota_certification',
       label: 'Certification OTA & Sandbox',
       description: 'Banc de test officiel Partenaire',
@@ -91,8 +127,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
     },
     {
       id: 'architecture_docs',
-      label: 'Architecture & Spécifications',
-      description: 'Guide complet des 14 étapes SaaS',
+      label: 'Spécifications 14 Étapes',
+      description: 'Architecture & Conformité Juridique',
       icon: FileCode2,
       roles: ['agency_admin', 'property_owner', 'co_host', 'field_agent', 'platform_admin'],
       badge: '14 Phases'
@@ -115,8 +151,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
     },
     {
       id: 'settings_billing',
-      label: 'Paramètres & Facturation',
-      description: 'Abonnement, RBAC & Équipes',
+      label: 'Paramètres & Configuration',
+      description: 'Webhooks, Stripe & coordonnées',
       icon: Settings,
       roles: ['agency_admin', 'platform_admin'],
       badge: null
@@ -129,8 +165,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <aside className="w-64 bg-slate-900 text-slate-300 flex flex-col shrink-0 min-h-[calc(100vh-4rem)] border-r border-slate-800">
       <div className="p-4 border-b border-slate-800/80">
         <div className="flex items-center justify-between text-xs font-semibold text-slate-400 uppercase tracking-wider">
-          <span>Navigation PMS</span>
-          <span className="text-[10px] bg-slate-800 text-indigo-400 px-1.5 py-0.5 rounded font-mono">v1.0 Pro</span>
+          <span>Navigation PMS SaaS</span>
+          <span className="text-[10px] bg-indigo-950 text-indigo-300 border border-indigo-700/50 px-1.5 py-0.5 rounded font-mono font-bold">
+            v2.4 Enterprise
+          </span>
         </div>
       </div>
 
@@ -143,7 +181,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               key={item.id}
               id={`nav-link-${item.id}`}
               onClick={() => setActiveTab(item.id)}
-              className={`w-full group flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-all ${
+              className={`w-full group flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all ${
                 isActive
                   ? 'bg-gradient-to-r from-indigo-600 to-indigo-700 text-white font-semibold shadow-md shadow-indigo-950/40'
                   : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
@@ -175,7 +213,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span>Moteur Channel Actif</span>
           </div>
           <p className="text-[11px] text-slate-400 leading-tight">
-            Idempotence garantie. Webhook & Sync queue conformes standards API OTA 2026.
+            Idempotence 100% garantie. Webhooks sécurisés & Sync 2-Way conforme API OTA 2026.
           </p>
         </div>
       </div>

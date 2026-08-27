@@ -8,7 +8,10 @@ import {
   WebhookLogEvent, 
   SyncJob, 
   SystemAuditLog, 
-  OTACertificationRequirement 
+  OTACertificationRequirement,
+  MessageThread,
+  PricingRule,
+  SaaSSettings
 } from './types';
 
 export const initialUserSessions: UserSession[] = [
@@ -413,6 +416,7 @@ export const initialOTAConnections: OTAConnection[] = [
     ota: 'airbnb',
     name: 'Airbnb Official Partner API',
     status: 'connected',
+    connectionType: 'connected',
     accountId: 'abnb_acc_99214',
     accountEmail: 'contact@luxeconciergerie.com',
     tokenExpiresAt: '2026-12-31T23:59:59Z',
@@ -423,6 +427,7 @@ export const initialOTAConnections: OTAConnection[] = [
     rateLimitUsage: { used: 342, max: 5000 },
     autoSyncEnabled: true,
     webhookSecretSet: true,
+    clientId: 'abnb_oauth_client_8892',
     notes: 'Certification Preferred Software Partner validée.'
   },
   {
@@ -430,6 +435,7 @@ export const initialOTAConnections: OTAConnection[] = [
     ota: 'booking',
     name: 'Booking.com Connectivity Partner (B.XML / Content API)',
     status: 'connected',
+    connectionType: 'connected',
     accountId: 'bkng_partner_882910',
     accountEmail: 'connectivity@luxeconciergerie.com',
     tokenExpiresAt: '2026-11-15T00:00:00Z',
@@ -440,6 +446,7 @@ export const initialOTAConnections: OTAConnection[] = [
     rateLimitUsage: { used: 810, max: 10000 },
     autoSyncEnabled: true,
     webhookSecretSet: true,
+    clientId: 'bkng_xml_user_3892',
     notes: 'Premier Partner Status - Instant Reservation Webhooks actifs.'
   },
   {
@@ -447,6 +454,7 @@ export const initialOTAConnections: OTAConnection[] = [
     ota: 'vrbo',
     name: 'Vrbo / Abritel Integration Central',
     status: 'connected',
+    connectionType: 'connected',
     accountId: 'vrbo_ic_77291',
     accountEmail: 'vrbo-admin@luxeconciergerie.com',
     tokenExpiresAt: '2026-10-30T12:00:00Z',
@@ -457,6 +465,7 @@ export const initialOTAConnections: OTAConnection[] = [
     rateLimitUsage: { used: 120, max: 2000 },
     autoSyncEnabled: true,
     webhookSecretSet: true,
+    clientId: 'vrbo_vra_client_9182',
     notes: 'VRA feeds V3 connectés avec succès.'
   },
   {
@@ -464,6 +473,7 @@ export const initialOTAConnections: OTAConnection[] = [
     ota: 'expedia',
     name: 'Expedia Partner Central (EPC API)',
     status: 'connected',
+    connectionType: 'sandbox',
     accountId: 'epc_partner_44129',
     accountEmail: 'expedia@luxeconciergerie.com',
     tokenExpiresAt: '2026-09-28T00:00:00Z',
@@ -474,13 +484,15 @@ export const initialOTAConnections: OTAConnection[] = [
     rateLimitUsage: { used: 64, max: 1500 },
     autoSyncEnabled: true,
     webhookSecretSet: true,
-    notes: 'Product API & Booking Notification Service actifs.'
+    clientId: 'epc_sandbox_key_1192',
+    notes: 'Mode Sandbox actif pour tests de tarification EPC.'
   },
   {
     id: 'conn_agoda',
     ota: 'agoda',
     name: 'Agoda Homes & YCS Connectivity',
     status: 'pending_certification',
+    connectionType: 'demo',
     accountId: 'agoda_ycs_19283',
     accountEmail: 'agoda-ops@luxeconciergerie.com',
     tokenExpiresAt: '2026-09-15T00:00:00Z',
@@ -491,7 +503,7 @@ export const initialOTAConnections: OTAConnection[] = [
     rateLimitUsage: { used: 15, max: 1000 },
     autoSyncEnabled: false,
     webhookSecretSet: false,
-    notes: 'En attente de revue finale de certification sandbox OTA.'
+    notes: 'Environnement de simulation Demo en attente de validation commerciale.'
   }
 ];
 
@@ -1011,3 +1023,199 @@ export const initialCertificationRequirements: OTACertificationRequirement[] = [
     testResultDetails: 'Tests de parité tarifaire validés. Test de synchronisation du contenu en cours.'
   }
 ];
+
+export const initialMessages: MessageThread[] = [
+  {
+    id: 'th_1',
+    propertyId: 'prop_1',
+    propertyName: 'Le Marais Haussmannien & Terrasse',
+    guestId: 'gst_1',
+    guestName: 'Charlotte Vanderberg',
+    guestAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80',
+    guestCountry: 'Pays-Bas',
+    reservationId: 'res_101',
+    confirmationCode: 'HF-2026-AB892',
+    checkInDate: '2026-08-28',
+    checkOutDate: '2026-09-02',
+    source: 'airbnb',
+    lastMessage: 'Bonjour ! Pouvons-nous déposer nos valises vers 13h demain ? Merci d’avance !',
+    lastMessageTime: 'Il y a 15 min',
+    unreadCount: 1,
+    messages: [
+      {
+        id: 'm1_1',
+        threadId: 'th_1',
+        sender: 'system',
+        senderName: 'Système HostFlow',
+        content: 'Réservation Airbnb confirmée pour le 28 août (5 nuits). Message automatique de bienvenue envoyé.',
+        timestamp: '2026-08-27 10:00',
+        source: 'airbnb',
+        isRead: true
+      },
+      {
+        id: 'm1_2',
+        threadId: 'th_1',
+        sender: 'host',
+        senderName: 'Alexandre (Conciergerie)',
+        content: 'Chère Charlotte, bienvenue à Paris ! Nous avons hâte de vous accueillir au Marais Haussmannien. Le code de la boîte à clés est 4829.',
+        timestamp: '2026-08-27 10:02',
+        source: 'airbnb',
+        isRead: true
+      },
+      {
+        id: 'm1_3',
+        threadId: 'th_1',
+        sender: 'guest',
+        senderName: 'Charlotte Vanderberg',
+        content: 'Bonjour ! Pouvons-nous déposer nos valises vers 13h demain ? Merci d’avance !',
+        timestamp: '2026-08-27 15:45',
+        source: 'airbnb',
+        isRead: false
+      }
+    ]
+  },
+  {
+    id: 'th_2',
+    propertyId: 'prop_2',
+    propertyName: 'Villa Baie des Anges & Piscine Infinity',
+    guestId: 'gst_2',
+    guestName: 'Lord Edward Sterling',
+    guestAvatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=80',
+    guestCountry: 'Royaume-Uni',
+    reservationId: 'res_102',
+    confirmationCode: 'HF-2026-BK491',
+    checkInDate: '2026-08-29',
+    checkOutDate: '2026-09-05',
+    source: 'booking',
+    lastMessage: 'Perfect, Karim will meet us at the villa entrance. Thank you.',
+    lastMessageTime: 'Il y a 1h',
+    unreadCount: 0,
+    messages: [
+      {
+        id: 'm2_1',
+        threadId: 'th_2',
+        sender: 'host',
+        senderName: 'Alexandre (Conciergerie)',
+        content: 'Dear Lord Sterling, our concierge agent Karim will meet you in person at 16:00 for the villa walkthrough.',
+        timestamp: '2026-08-27 14:00',
+        source: 'booking',
+        isRead: true
+      },
+      {
+        id: 'm2_2',
+        threadId: 'th_2',
+        sender: 'guest',
+        senderName: 'Lord Edward Sterling',
+        content: 'Perfect, Karim will meet us at the villa entrance. Thank you.',
+        timestamp: '2026-08-27 14:30',
+        source: 'booking',
+        isRead: true
+      }
+    ]
+  },
+  {
+    id: 'th_3',
+    propertyId: 'prop_3',
+    propertyName: 'Chalet Mont-Blanc Prestige & Spa',
+    guestId: 'gst_3',
+    guestName: 'Marc & Nathalie Dupont',
+    guestAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80',
+    guestCountry: 'Suisse',
+    reservationId: 'res_103',
+    confirmationCode: 'HF-2026-VR890',
+    checkInDate: '2026-08-27',
+    checkOutDate: '2026-08-31',
+    source: 'vrbo',
+    lastMessage: 'Le sauna est-il bien fonctionnel ? Le code wifi marche parfaitement !',
+    lastMessageTime: 'Il y a 3h',
+    unreadCount: 0,
+    messages: [
+      {
+        id: 'm3_1',
+        threadId: 'th_3',
+        sender: 'guest',
+        senderName: 'Marc Dupont',
+        content: 'Le sauna est-il bien fonctionnel ? Le code wifi marche parfaitement !',
+        timestamp: '2026-08-27 12:15',
+        source: 'vrbo',
+        isRead: true
+      },
+      {
+        id: 'm3_2',
+        threadId: 'th_3',
+        sender: 'host',
+        senderName: 'Sophie (Co-hôte)',
+        content: 'Oui tout à fait Marc ! Le panneau de contrôle est sur la droite de la cabine, allumez-le 20 min avant utilisation. Belle fin de journée !',
+        timestamp: '2026-08-27 12:25',
+        source: 'vrbo',
+        isRead: true
+      }
+    ]
+  }
+];
+
+export const initialPricingRules: PricingRule[] = [
+  {
+    id: 'prule_1',
+    propertyId: 'all',
+    propertyName: 'Tous les logements',
+    name: 'Majoration Week-ends & Fêtes',
+    startDate: '2026-08-01',
+    endDate: '2026-10-31',
+    adjustmentType: 'percentage',
+    adjustmentValue: 20,
+    minStayNights: 2,
+    channelsApplied: ['airbnb', 'booking', 'vrbo', 'expedia', 'direct'],
+    isActive: true,
+    notes: 'Surcôte automatique appliquée les vendredis et samedis soirs.'
+  },
+  {
+    id: 'prule_2',
+    propertyId: 'prop_2',
+    propertyName: 'Villa Baie des Anges',
+    name: 'Saison Haute Riviera & Fêtes de fin d’été',
+    startDate: '2026-08-15',
+    endDate: '2026-09-15',
+    adjustmentType: 'percentage',
+    adjustmentValue: 35,
+    minStayNights: 4,
+    channelsApplied: ['airbnb', 'booking', 'vrbo'],
+    isActive: true,
+    notes: 'Tarif haute saison avec séjour minimum de 4 nuitées.'
+  },
+  {
+    id: 'prule_3',
+    propertyId: 'prop_1',
+    propertyName: 'Le Marais Haussmannien',
+    name: 'Promotion Dernière Minute (< 3 jours)',
+    startDate: '2026-09-01',
+    endDate: '2026-09-30',
+    adjustmentType: 'percentage',
+    adjustmentValue: -15,
+    minStayNights: 1,
+    channelsApplied: ['airbnb', 'booking', 'direct'],
+    isActive: true,
+    notes: 'Remise dynamique pour combler les trous de calendrier.'
+  }
+];
+
+export const initialSaaSSettings: SaaSSettings = {
+  agencyName: 'Luxe Conciergerie Paris & Riviera',
+  legalName: 'Luxe Conciergerie SAS',
+  siret: '891 492 819 00028',
+  contactEmail: 'contact@luxeconciergerie.com',
+  contactPhone: '+33 1 42 68 00 90',
+  address: '14 Place Vendôme, 75001 Paris, France',
+  defaultCurrency: 'EUR',
+  defaultCheckInTime: '15:00',
+  defaultCheckOutTime: '11:00',
+  defaultCityTaxPercent: 8.8,
+  defaultVatPercent: 20.0,
+  defaultAgencyCommissionPercent: 20.0,
+  stripeConnected: true,
+  stripeAccountId: 'acct_1N89x2LK48192aB',
+  webhookUrl: 'https://api.hostflow-pms.io/v1/webhooks/inbound/org_paris_riviera',
+  webhookSecret: 'whsec_e4b19f8a3c2d1e0f9b8a7c6d5e4f3a2b1c0d9e8f',
+  enableAutoPricingPush: true,
+  enableAutoGuestMessaging: true
+};

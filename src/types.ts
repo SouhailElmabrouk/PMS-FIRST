@@ -22,11 +22,14 @@ export interface UserSession {
 
 export type OTAName = 'airbnb' | 'booking' | 'vrbo' | 'expedia' | 'agoda' | 'direct';
 
+export type ConnectionStatusType = 'demo' | 'sandbox' | 'not_connected' | 'connected';
+
 export interface OTAConnection {
   id: string;
   ota: OTAName;
   name: string;
   status: 'connected' | 'syncing' | 'error' | 'disconnected' | 'pending_certification';
+  connectionType: ConnectionStatusType;
   accountId: string;
   accountEmail: string;
   tokenExpiresAt: string;
@@ -37,6 +40,9 @@ export interface OTAConnection {
   rateLimitUsage: { used: number; max: number };
   autoSyncEnabled: boolean;
   webhookSecretSet: boolean;
+  apiKey?: string;
+  clientId?: string;
+  clientSecret?: string;
   notes?: string;
 }
 
@@ -233,4 +239,71 @@ export interface OTACertificationRequirement {
   status: 'passed' | 'failed' | 'in_progress' | 'pending';
   lastTestedAt?: string;
   testResultDetails?: string;
+}
+
+export interface MessageItem {
+  id: string;
+  threadId: string;
+  sender: 'guest' | 'host' | 'system';
+  senderName: string;
+  senderAvatar?: string;
+  content: string;
+  timestamp: string;
+  source: OTAName;
+  isRead: boolean;
+}
+
+export interface MessageThread {
+  id: string;
+  propertyId: string;
+  propertyName: string;
+  guestId: string;
+  guestName: string;
+  guestAvatar?: string;
+  guestCountry?: string;
+  reservationId?: string;
+  confirmationCode?: string;
+  checkInDate?: string;
+  checkOutDate?: string;
+  source: OTAName;
+  lastMessage: string;
+  lastMessageTime: string;
+  unreadCount: number;
+  messages: MessageItem[];
+}
+
+export interface PricingRule {
+  id: string;
+  propertyId: string; // or 'all'
+  propertyName?: string;
+  name: string;
+  startDate: string;
+  endDate: string;
+  adjustmentType: 'percentage' | 'fixed_amount';
+  adjustmentValue: number; // e.g. +20% or +50€
+  minStayNights?: number;
+  channelsApplied: OTAName[];
+  isActive: boolean;
+  notes?: string;
+}
+
+export interface SaaSSettings {
+  agencyName: string;
+  legalName: string;
+  siret: string;
+  contactEmail: string;
+  contactPhone: string;
+  address: string;
+  defaultCurrency: string;
+  defaultCheckInTime: string;
+  defaultCheckOutTime: string;
+  defaultCityTaxPercent: number;
+  defaultVatPercent: number;
+  defaultAgencyCommissionPercent: number;
+  stripeConnected: boolean;
+  stripeAccountId?: string;
+  webhookUrl: string;
+  webhookSecret: string;
+  enableAutoPricingPush: boolean;
+  enableAutoGuestMessaging: boolean;
 }
