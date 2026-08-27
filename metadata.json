@@ -1,0 +1,6 @@
+{
+  "name": "HostFlow PMS & Channel Manager",
+  "description": "Plateforme SaaS PMS & Channel Manager professionnelle multi-rôles pour Hôtes, Co-hôtes, Conciergeries et OTA (Airbnb, Booking.com, Vrbo, Expedia, Agoda) avec moteur de synchronisation et certification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
